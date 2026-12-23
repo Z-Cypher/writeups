@@ -39,7 +39,7 @@ I opened the source code to see how the input was reflected and understood the c
 
 I put it in the URL path and opened the link, and the JavaScript ran.
 
-![The alert firing from the payload in the URL path](03-xss-alert.png)
+![The alert firing from the payload in the URL path](xss-alert.png)
 
 ## From one bug to 12
 
