@@ -1,58 +1,60 @@
-# 12 Reflected XSS من نقطة انعكاس واحدة
+# 12 reflected XSS from one reflection point
 
 | | |
 |---|---|
-| النوع | Reflected XSS |
-| البرنامج | برنامج VDP عام على HackerOne، الاسم مش منشور |
-| التارجت | target.com |
-| الحالة | 12 تقرير، كلهم duplicates |
+| Type | Reflected XSS |
+| Program | A public VDP on HackerOne; the name is not published |
+| Target | target.com |
+| Status | 12 reports, all duplicates |
 
-## الملخص
+## Summary
 
-بعد فترة من دراسة وحل اللابات، قررت أبدأ أصطاد على تطبيقات حقيقية. فتحت HackerOne واخترت برنامج VDP عام وبدأت.
+After a stretch of studying and solving labs, I decided to start hunting on real applications. I opened HackerOne, picked a public VDP and started.
 
-الملاحظة البسيطة اللي بدأت منها الحكاية: أغلب الصب دومينز اللي لقيتها شكلها شبه بعض، والفروق بينها كانت في المحتوى المنشور والصفحات. نقطة انعكاس واحدة في مسار واحد طلعت منها 12 ثغرة على 12 صب دومين.
+The small observation it started from: most of the subdomains I found looked almost the same, and the differences were in the published content and the pages. One reflection point in one path turned into 12 bugs on 12 subdomains.
 
-## جمع المعلومات
+## Recon
 
 ```
 subfinder -d target.com -all -recursive
 ```
 
-الأداة جمعت الصب دومينز، وبعدها بدأت أفتحهم مانيوال وأبص على الفروق بينهم.
+The tool collected the subdomains, and then I opened them by hand and looked at the differences.
 
-## المحاولة الأولى: بارامتر البحث
+## First attempt: the search parameter
 
-بدأت بحقن مدخلات تجريبية في بارامتر البحث. المدخل كان بينعكس في الصفحة، وده كان مبشر في الأول. بس بعد كذا محاولة، طلع إن التطبيق بيتعامل مع المدخل صح، ومقدرتش أوصل لتنفيذ JavaScript من البارامتر ده.
+I started by injecting test input into the search parameter. The input was reflected in the page, which looked promising. But after a few tries it turned out the app handled the input properly, and I could not get JavaScript to run through that parameter.
 
-## المحاولة الثانية: مسار الـ URL
+## Second attempt: the URL path
 
-بدل ما أركز على البارامترات التقليدية بس، قررت أختبر مسار الـ URL نفسه. حطيت مدخل في المسار، ولقيته بينعكس.
+Instead of focusing only on normal parameters, I tested the URL path itself. I put input in the path and found it reflected.
 
-## تحليل الانعكاس
+## Analysing the reflection
 
-فتحت الـ source code وشفت المدخل بينعكس إزاي، وفهمت الـ context. بعد التحليل، الـ payload كان:
+I opened the source code to see how the input was reflected and understood the context. After that, the payload was:
 
 ```
 '),confirm('1337
 ```
 
-حطيته في مسار الـ URL وفتحت اللينك، والـ JavaScript اشتغل.
+I put it in the URL path and opened the link, and the JavaScript ran.
 
-## من ثغرة واحدة لـ 12
+![The alert firing from the payload in the URL path](03-xss-alert.png)
 
-رجعت لباقي الصب دومينز وجربت نفس المسار بنفس الـ payload. الـ payload اشتغل على كلهم: نفس المشكلة موجودة على 12 صب دومين مختلف.
+## From one bug to 12
 
-## النتيجة
+I went back to the rest of the subdomains and tried the same path with the same payload. The payload worked on all of them: the same issue on 12 different subdomains.
 
-قدّمت 12 تقرير. كلهم اتحولوا لـ duplicates، وده مكانش مفاجئ لأن الصب دومينز بتشترك في نفس البنية والثغرة نفسها. البرنامج أكد إن الحالات كانت متسجلة قبل كده واتصلحت.
+## Result
 
-مكانش فيه finding فريد مقبول من الـ 12، بس التجربة نفسها كانت أول خطوة حقيقية في الهانت.
+I submitted 12 reports. All of them were marked as duplicates, which was not a surprise, since the subdomains share the same setup and the same bug. The program confirmed the issues had already been reported and fixed.
 
-## الدرس
+None of the 12 became a unique accepted finding, but the experience was the first real step in my hunting.
 
-نقطة انعكاس واحدة ممكن تبقى أكتر من finding لو البنية مشتركة. وده بيرجعك لحاجة أهم: الملاحظة اللي في مرحلة الـ recon، زي إن الصب دومينز شبه بعض، هي اللي بتحدد حجم الـ finding قبل ما تبدأ أصلاً.
+## Lesson
+
+One reflection point can be more than one finding when the infrastructure is shared. And that takes you back to something bigger: the observation you make during recon, like noticing the subdomains look the same, is what sets the size of the finding before you even start.
 
 ---
 
-نسخة إنجليزية من الـ write-up ده منشورة على Medium: [How I Discovered 12 Reflected XSS Vulnerabilities Across Multiple Subdomains](https://z-cypher1337.medium.com/how-i-discovered-12-reflected-xss-vulnerabilities-across-12-subdomains-2e6b7bc51004)
+An earlier version of this write-up was published on Medium: [How I Discovered 12 Reflected XSS Vulnerabilities Across Multiple Subdomains](https://z-cypher1337.medium.com/how-i-discovered-12-reflected-xss-vulnerabilities-across-12-subdomains-2e6b7bc51004)

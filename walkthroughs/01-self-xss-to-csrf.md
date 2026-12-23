@@ -1,56 +1,55 @@
-# من self-XSS لثغرة مقبولة: إزاي CSRF ناقص قلب التقرير
+# From self-XSS to an accepted report: how a missing CSRF token changed the triage
 
 | | |
 |---|---|
-| النوع | Reflected XSS (self-XSS اتقلب بـ CSRF) |
-| البرنامج | برنامج VDP على HackerOne، الاسم مش منشور |
-| التقرير | #2913523 |
-| الخطورة | 4.7 — Medium |
-| الحالة | Triaged |
+| Type | Reflected XSS (a self-XSS made real with CSRF) |
+| Program | A VDP on HackerOne; the name is not published |
+| Severity | 4.7 - Medium |
+| Status | Triaged |
 
-## الملخص
+## Summary
 
-فورم فيدباك كان بيرجع قيمة المستخدم زي ما هي جوه `<textarea>` في الـ HTML، من غير encoding. لو وقفت عند كده، دي self-XSS: المستخدم بيكتب الـ payload بإيده. أول رد من الـ triage كان بالظبط كده، وطلب دليل إن الـ payload ممكن يوصل من غير ما الضحية يكتبه.
+A feedback form sent the user's input straight back into a `<textarea>` in the HTML, with no encoding. On its own that is self-XSS: the user types the payload themselves. The first triage reply said exactly that, and asked for proof that the payload could arrive without the victim typing it.
 
-الـ endpoint نفسه مكانش فيه CSRF token. يعني أي صفحة على الإنترنت تقدر تعمل POST وتحط الـ payload مكان الضحية. ده اللي خلى التقرير يتقبل.
+The endpoint had no CSRF token. So any page on the internet could send the POST and place the payload for the victim. That is what got the report accepted.
 
-## البيئة
+## Setup
 
-- صفحة فيدباك (survey) على subdomain تابع للتارجت.
-- الإرسال POST من نوع `multipart/form-data`، وفيه مجموعة حقول `sg_*`: session id، survey id، page id.
-- حقول الأسئلة اسمها بالشكل `sgE-<survey>-<page>-<question>`، والقيمة اللي بتبعتها بترجع تاني جوه HTML الرد.
+- A feedback (survey) page on a subdomain of the target.
+- A POST with `multipart/form-data` and a set of `sg_*` fields: session id, survey id, page id.
+- Question fields are named `sgE-<survey>-<page>-<question>`, and the value you send comes back inside the HTML response.
 
-> اسم الهوست والمسار والقيم الحساسة مستبدلة هنا. أسماء الحقول وشكل الريكوست زي ما هما.
+> Host name, path and sensitive values are replaced here. Field names and the request shape are unchanged.
 
-## الخطوة 1: كسر الـ textarea
+## Step 1: break out of the textarea
 
-حقل واحد من حقول الأسئلة، `sgE-<survey>-1-15`، بيترندر جوه `<textarea>` من غير HTML encoding. قفل التاج وتركيب handler على SVG كان كفاية:
+One question field, `sgE-<survey>-1-15`, renders inside a `<textarea>` with no HTML encoding. Closing the tag and adding an SVG handler was enough:
 
 ```
 XSSS</textarea> <sVg/onload=alert(1337)>
 ```
 
-خطوات التنفيذ:
+Steps:
 
-1. افتح صفحة الفيدباك.
-2. حط الـ payload في الحقل.
-3. اعترض الـ POST في Burp Suite وابعته لـ Repeater.
-4. اعمل forward، وبعدين اعرض الـ response في البراوزر.
-5. الـ alert اشتغل.
+1. Open the feedback page.
+2. Put the payload in the field.
+3. Catch the POST in Burp Suite and send it to Repeater.
+4. Forward it, then show the response in the browser.
+5. The alert fired.
 
-الانعكاس مش محتاج تسجيل دخول، وبيحصل في body الرد نفسه، مش في redirect ولا fragment.
+No login is needed for the reflection, and it happens in the response body itself, not in a redirect or a fragment.
 
-## الخطوة 2: أول رد — "دي self-XSS"
+## Step 2: the first reply, "this is self-XSS"
 
-الـ triage رد إن الثغرة self-XSS، مش قابلة للاستغلال مباشرة، وإنها زي ما تطلب من المستخدم يلزق JavaScript في الـ console. وطلب بشكل صريح: proof-of-concept شغال من غير ما الضحية يدخل الـ payload بنفسه.
+Triage said the issue was self-XSS, not directly exploitable, and no different from asking the user to paste JavaScript into the console. They asked, in plain words, for a working proof of concept where the victim does not enter the payload.
 
-الطلب ده كان واضح: الـ sink موجود، فاضل التوصيلة.
+The ask was clear: the sink exists, now the delivery.
 
-## الخطوة 3: الـ endpoint مكانش فيه CSRF token
+## Step 3: the endpoint had no CSRF token
 
-الـ POST مكانش شايل أي anti-CSRF token، والـ session id كان ماشي جوه الـ body (`sg_sessionid`)، ومفيش حاجة بتربط الريكوست بـ origin موثوق. يعني أي موقع يقدر يعمل الريكوست.
+The POST carried no anti-CSRF token, the session id travelled in the body (`sg_sessionid`), and nothing tied the request to a trusted origin. So any site could make the request.
 
-يعني الـ payload مش لازم يجي من الضحية. بيجي من صفحة المهاجم، والرد بيتنفذ في origin التارجت.
+That means the payload does not have to come from the victim. It comes from the attacker's page, and the response runs in the target's origin.
 
 ```html
 <!DOCTYPE html>
@@ -83,38 +82,38 @@ XSSS</textarea> <sVg/onload=alert(1337)>
 </html>
 ```
 
-تحفظ الملف بامتداد `.html` وتفتحه، والبراوزر بيبعت الـ POST cross-site لوحده. الرد بيترندر في origin التارجت والسكريبت بيشتغل هناك. زيارة صفحة واحدة هي كل التفاعل.
+Save it as an `.html` file and open it. The browser sends the POST cross-site on its own. The response renders in the target's origin and the script runs there. One page visit is the whole interaction.
 
-## النتيجة
+## Timeline
 
-- 24 ديسمبر 2024: التقرير اتبعت.
-- 26 ديسمبر 2024: الـ triage رد بـ self-XSS وطلب دليل إضافي.
-- 13 يناير 2025: اتبعت سلسلة الـ CSRF مع ملف HTML للـ PoC.
-- 15 يناير 2025: اتأكد، الخطورة 4.7 Medium، وراح لمراجعة البرنامج.
-- 7 فبراير 2025: Triaged.
+- 24 Dec 2024: report sent.
+- 26 Dec 2024: triage replied with self-XSS and asked for more evidence.
+- 13 Jan 2025: sent the CSRF chain with the HTML PoC file.
+- 15 Jan 2025: validated, severity 4.7 Medium, moved to program review.
+- 7 Feb 2025: Triaged.
 
-## الأثر
+## Impact
 
-تنفيذ JavaScript في origin التارجت بيفتح:
+JavaScript running in the target's origin means:
 
-- سرقة الـ session والكوكيز، ومنها account takeover.
-- تنفيذ أفعال باسم الضحية.
-- تحويل المستخدم لموقع تحت سيطرة المهاجم.
-- التحكم في محتوى الفيدباك نفسه.
+- Session and cookies can be stolen, which leads to account takeover.
+- Actions can be performed as the victim.
+- The user can be sent to a site the attacker controls.
+- The feedback content itself can be controlled.
 
-## السبب الجذري والإصلاح
+## Root cause and fix
 
-السبب: input المستخدم بيوصل HTML من غير encoding، والريكوست اللي شايله مفيهوش CSRF protection. أي واحدة لوحدها بتقلل الضرر، والاتنين مع بعض بيخلوا الـ sink متاح من أي مكان على الإنترنت.
+Cause: user input reaches HTML without encoding, and the request that carries it has no CSRF protection. Either one alone lowers the impact; together they make the sink reachable from anywhere on the internet.
 
-الإصلاح، بالترتيب:
+Fix, in order:
 
-1. HTML encoding لكل output: `<`, `>`, `"`, `'`, `&`.
-2. CSRF token والتحقق من `Origin`/`Referer` على الريكوستات اللي بتغيّر state، ومتحطش الـ session id في hidden field.
-3. CSP تمنع inline script وevent handlers.
-4. متثقش في أي حقل `sg_*` العميل يقدر يحطه.
+1. HTML-encode every output: `<`, `>`, `"`, `'`, `&`.
+2. Add a CSRF token and check `Origin`/`Referer` on state-changing requests, and keep the session id out of hidden fields.
+3. Add a CSP that blocks inline script and event handlers.
+4. Do not trust any `sg_*` field the client can set.
 
-## الدروس
+## Lessons
 
-- "self-XSS" بتوصف طريقة التوصيل، مش الـ sink. اسأل: أقدر أوصل الـ payload؟ لو الريكوست مفيهوش CSRF protection، الإجابة غالباً أيوه.
-- CSRF token ناقص بيرفع كل انعكاس على الـ endpoint من "محتاج تعاون الضحية" لـ "محتاج زيارة واحدة".
-- ملاحظات الـ triage هي spec. لما المحلل يقولك بالظبط إيه الدليل اللي محتاجه، اعمله بدل ما تجادل.
+- "self-XSS" describes the delivery, not the sink. Ask: can I deliver the payload? If the request has no CSRF protection, the answer is usually yes.
+- A missing CSRF token lifts every reflection on that endpoint from "needs the victim's cooperation" to "needs one visit".
+- Triage notes are a spec. When the analyst tells you exactly what evidence they need, produce it instead of arguing.

@@ -1,69 +1,69 @@
-# أول SQLi: لما مشيت عكس الكل ورحت للصب دومينز الميتة
+# My first SQLi: going for the dead subdomains
 
 | | |
 |---|---|
-| النوع | Time-based blind SQL injection في فورم تسجيل دخول |
-| البرنامج | برنامج VDP عام على HackerOne، الاسم مش منشور |
-| التارجت | target.com |
-| الحالة | اتقبل |
+| Type | Time-based blind SQL injection in a login form |
+| Program | A public VDP on HackerOne; the name is not published |
+| Target | target.com |
+| Status | Accepted |
 
-## الملخص
+## Summary
 
-اخترت تارجت في السكوب حسيت إنه كبير، وكنت قبلها طلعت عليه ثغرات XSS و open redirect و clickjacking. المرة دي كان الوقت بتاع SQL injection.
+I picked a target in scope that looked big. I had already found XSS, open redirect and clickjacking on it. This time it was SQL injection's turn.
 
-الثغرة نفسها كانت في فورم تسجيل دخول، في الحقلين: username و password. اللي وصلني ليها مكانش أداة، كان إني مشيت عكس اللي كل الناس بتعمله: بدل ما أفلتر الصب دومينز الحية وأسيب الميتة، رحت للصب دومينز اللي بتبان ميتة.
+The bug was in a login form, in both fields: username and password. What got me there was not a tool. It was doing the opposite of what most people do: instead of filtering out the dead subdomains and keeping the live ones, I went for the subdomains that looked dead.
 
-## جمع المعلومات
+## Recon
 
-استخدمت أكتر من أداة في مرحلة الـ subdomain enumeration:
+I used more than one tool for subdomain enumeration:
 
 - Subfinder
 - Sublist3r
 - Findomain
 - Assetfinder
 
-بعد إزالة المكرر بين الأدوات، طلع تقريباً **861 subdomain**.
+After removing duplicates between the tools, there were roughly **861 subdomains**.
 
 ```
 subfinder -d target.com -all -recursive
 ```
 
-الفكرة اللي بتحكم المرحلة دي: كل ما حجم المعلومات اللي جمعته زاد، سطح الاتاك زاد معاه. وكل الناس بتعمل نفس المراحل بنفس الأدوات، فاللي بيفرق هو حاجة واحدة في الطريقة.
+The idea behind this stage: the more you collect, the bigger the attack surface. Everyone runs the same tools and the same steps, so what makes a difference is one thing in the method.
 
-## أول محاولة: فحص السكوب كله
+## First attempt: testing the whole scope
 
-قبل أي حاجة، فحصت السكوب كله بغرض إني ألاقي SQLi. النتيجة: مفيش حاجة.
+Before anything else, I tested the whole scope looking for SQLi. Result: nothing.
 
-## التكنيك: عكس اللي كل الناس بتعمله
+## The technique: do the opposite
 
-أغلب الناس في المرحلة الجاية بتشغل `httpx` أو `httprobe` وتفلتر اللي مش شغال، وتكمل على الحي. أنا عملت العكس: قررت أفحصهم كلهم مانيوال، وركزت الهانت على اللي مش شغال أصلاً.
+Most people run `httpx` or `httprobe` next, drop what is not up, and keep hunting the live hosts. I did the opposite: I went through all of them by hand and put the hunt on the ones that were not up.
 
-الطريقة:
+The method:
 
-1. آخد 10 أو 20 subdomain في المرة الواحدة.
-2. أفتحهم في البراوزر، وجنبهم Wayback URLs.
-3. أبص على الرد وأشوف: الصب دومين ده ميت فعلاً، ولا هو بس بيقول كده؟
+1. Take 10 or 20 subdomains at a time.
+2. Open them in the browser, with their Wayback URLs next to them.
+3. Look at the response and ask: is this subdomain really dead, or is it just saying so?
 
-المرحلة دي خدت كام ساعة من السيرش اللي كان بالنسبالي مالهوش لازمة، وكنت بقول لنفسي ده وقت ضايع.
+This stage took a few hours of searching that felt useless at the time. I kept telling myself I was wasting time.
 
-## اللقطة
+## The hit
 
-لقيت subdomain بيرجع 404. بس لما بصيت على Wayback URLs بتاعته، طلع إنه كان شغال، وفيه URLs متأرشفة.
+I found a subdomain returning 404. But its Wayback URLs showed it had been live, with archived URLs.
 
-أخدت المسار من الـ Wayback وحطيته على الصب دومين. فتح login page.
+I took the path from Wayback and put it on the subdomain. A login page opened.
 
-## الاختبار
+## Testing
 
-جربت SQLi في الفورم، ومكانش فيه أي errors بتظهر. بعد شوية لعب، ظبط payload time delay، والسيرفر استنى بالظبط عدد الثواني اللي حددته.
+I tried SQLi in the form and saw no errors. After some playing, I got a time-delay payload working, and the server waited exactly the number of seconds I set.
 
-الحقلين كانوا مصابين: username و password.
+Both fields were vulnerable: username and password.
 
-## التأكيد
+## Confirmation
 
-أخدت الريكوست وبعته لـ sqlmap، وجاب اسم الداتابيز والجداول اللي جواها. ده كان دليل كافي، بلغت، والتقرير اتقبل.
+I took the request to sqlmap. It pulled the database name and the tables inside it. That was enough evidence. I reported it and the report was accepted.
 
-> صيغة الـ payload نفسها مش مذكورة هنا. اللي بيتكرر منها هو الطريقة، مش السطر.
+> The payload itself is not shown here. What repeats is the method, not the line.
 
-## الدرس
+## Lesson
 
-الهانت مش إنك تكتب البايلود، ولا إنك تعمل trigger لـ XSS. الهانت بجد إنك تقدر تلاقي وتوصل للبارامتر المصاب.
+Hunting is not writing the payload, and it is not triggering XSS. Real hunting is finding and reaching the vulnerable parameter.
