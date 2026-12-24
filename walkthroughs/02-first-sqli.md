@@ -56,11 +56,21 @@ I took the path from Wayback and put it on the subdomain. A login page opened.
 
 I tried SQLi in the form and saw no errors. After some playing, I got a time-delay payload working, and the server waited exactly the number of seconds I set.
 
+![Burp Repeater showing the delay](sqli-delay.png)
+
 Both fields were vulnerable: username and password.
 
 ## Confirmation
 
-I took the request to sqlmap. It pulled the database name and the tables inside it. That was enough evidence. I reported it and the report was accepted.
+I took the request to sqlmap. It pulled the database name and the tables inside it.
+
+![The database and tables sqlmap returned](sqli-databases.png)
+
+That was enough evidence. I reported it and the report was accepted. The program rated it Critical. The fix is parameterized queries, so the username and the password travel as data and are never parsed as SQL.
+
+![The report list, redacted](sqli-reports.png)
+
+![The report activity, redacted](sqli-report-status.png)
 
 > The payload itself is not shown here. What repeats is the method, not the line.
 
