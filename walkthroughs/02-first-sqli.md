@@ -68,7 +68,7 @@ I took the request to sqlmap. It confirmed the injection and listed the availabl
 
 That was enough evidence. I reported it and the report was accepted. The program rated it Critical. The fix is parameterized queries, so the username and the password travel as data and are never parsed as SQL.
 
-![The report activity, redacted](sqli-report-status.png)
+![The report resolved, rated Critical](sqli-report-resolved.png)
 
 > The payload itself is not shown here. What repeats is the method, not the line.
 
