@@ -62,13 +62,11 @@ Both fields were vulnerable: username and password.
 
 ## Confirmation
 
-I took the request to sqlmap. It pulled the database name and the tables inside it.
+I took the request to sqlmap. It confirmed the injection and listed the available databases.
 
-![The database and tables sqlmap returned](sqli-databases.png)
+![Available databases sqlmap returned](sqli-databases.png)
 
 That was enough evidence. I reported it and the report was accepted. The program rated it Critical. The fix is parameterized queries, so the username and the password travel as data and are never parsed as SQL.
-
-![The report list, redacted](sqli-reports.png)
 
 ![The report activity, redacted](sqli-report-status.png)
 
