@@ -14,6 +14,7 @@ This repo has walkthroughs of real vulnerabilities I worked on. Each file shows 
 
 ## On Medium
 
+- [Dead on Arrival: my first SQL injection was hiding in the subdomains everyone filters out](https://z-cypher1337.medium.com/dead-on-arrival-my-first-sql-injection-was-hiding-in-the-subdomains-everyone-filters-out-8a3f63c08580)
 - [How I Discovered 12 Reflected XSS Vulnerabilities Across Multiple Subdomains](https://z-cypher1337.medium.com/how-i-discovered-12-reflected-xss-vulnerabilities-across-12-subdomains-2e6b7bc51004)
 
 Last updated: December 2026
