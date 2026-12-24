@@ -70,7 +70,7 @@ That was enough evidence. I reported it and the report was accepted. The program
 
 ![The report resolved, rated Critical](sqli-report-resolved.png)
 
-> The payload itself is not shown here. What repeats is the method, not the line.
+> The payload is in the screenshot above. What repeats is the method, not the line.
 
 ## Lesson
 
