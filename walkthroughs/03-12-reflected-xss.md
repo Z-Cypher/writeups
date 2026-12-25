@@ -4,7 +4,7 @@
 |---|---|
 | Type | Reflected XSS |
 | Program | A public VDP on HackerOne; the name is not published |
-| Target | target.com |
+| Target | target.com (a placeholder; the real domain is not published) |
 | Status | 12 reports, all duplicates |
 
 ## Summary
@@ -39,7 +39,7 @@ I opened the source code to see how the input was reflected and understood the c
 
 I put it in the URL path and opened the link, and the JavaScript ran.
 
-![The alert firing from the payload in the URL path](xss-alert.png)
+![The confirm dialog firing from the payload in the URL path](xss-alert.png)
 
 ## From one bug to 12
 
