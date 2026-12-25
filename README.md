@@ -13,6 +13,7 @@ These are not write-ups of what a bug class is. Each file is one finding of mine
 | 01 | [From self-XSS to CSRF](walkthroughs/01-self-xss-to-csrf.md) | Reflected XSS that a missing CSRF token turns into an issue worth reporting | Triaged, 4.7 Medium |
 | 02 | [First SQLi](walkthroughs/02-first-sqli.md) | Time-based blind SQL injection in a login form | Accepted, rated Critical, resolved |
 | 03 | [12 Reflected XSS](walkthroughs/03-12-reflected-xss.md) | One bug class across 12 subdomains | 12 reports, all duplicates |
+| 04 | [The Database Dump That Wasn't a Dump](walkthroughs/04-schema-dump-in-the-web-root.md) | A web-root schema dump mapped credential and OAuth-token fields, with no records exposed | Resolved, rated High |
 
 ## What each one is worth reading for
 
