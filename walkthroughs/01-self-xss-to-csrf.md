@@ -26,7 +26,7 @@ The endpoint had no CSRF token. So any page on the internet could send the POST 
 One question field, `sgE-<survey>-1-15`, renders inside a `<textarea>` with no HTML encoding. Closing the tag and adding an SVG handler was enough:
 
 ```
-XSSS</textarea> <sVg/onload=alert(1337)>
+</textarea> <sVg/onload=alert(1337)>
 ```
 
 Steps:
