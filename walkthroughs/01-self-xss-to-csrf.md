@@ -4,6 +4,8 @@
 |---|---|
 | Type | Reflected XSS (a self-XSS made real with CSRF) |
 | Program | A VDP on HackerOne; the name is not published |
+| Target | target.com (a placeholder; the real domain is not published) |
+| Reported | 24 December 2024 |
 | Severity | 4.7 - Medium |
 | Status | Triaged |
 
