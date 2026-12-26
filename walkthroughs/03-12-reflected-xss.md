@@ -57,4 +57,4 @@ One reflection point can be more than one finding when the infrastructure is sha
 
 ---
 
-An earlier version of this write-up was published on Medium: [How I Discovered 12 Reflected XSS Vulnerabilities Across Multiple Subdomains](https://z-cypher1337.medium.com/how-i-discovered-12-reflected-xss-vulnerabilities-across-12-subdomains-2e6b7bc51004)
+An earlier version of this write-up was published on Medium: [How I Discovered 12 Reflected XSS Vulnerabilities Across 12 Subdomains](https://z-cypher1337.medium.com/how-i-discovered-12-reflected-xss-vulnerabilities-across-12-subdomains-2e6b7bc51004)
