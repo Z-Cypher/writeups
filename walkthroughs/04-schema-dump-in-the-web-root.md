@@ -7,8 +7,8 @@
 | Type | Information disclosure, schema dump left in the web root |
 | Program | A managed program on HackerOne; the name is not published |
 | Target | booking.example |
-| Status | Resolved |
 | Severity | High |
+| Status | Resolved |
 
 ## The alert
 
