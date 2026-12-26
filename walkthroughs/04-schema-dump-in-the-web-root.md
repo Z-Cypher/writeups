@@ -34,9 +34,9 @@ curl -s -o /dev/null -w '%{http_code} %{size_download}\n' https://booking.exampl
 curl -s -o /dev/null -w '%{http_code} %{size_download}\n' https://booking.example/.env
 ```
 
-Two of them answered. I will come back to the first one, because it is the more interesting story and it is not the one this piece is about.
+The README answered first. I will come back to it, because it is the more interesting story and it is not the one this piece is about.
 
-The second was `/assets/sql/structure.sql`, 5.35 KiB, and the server handed it over without asking who I was.
+The other one answered later: `/assets/sql/structure.sql`, 5.35 KiB, and the server handed it over without asking who I was.
 
 
 ## A file that is not data
@@ -45,7 +45,7 @@ A schema dump is not a leak in the sense people mean. Nobody's personal informat
 
 So it is worth being precise about what it is: it is a map of everything the application knows, written in the exact vocabulary the application uses to ask for it.
 
-The file defined ten tables. Appointments. Migrations. Roles. Secretary-to-provider links. Services, with a price and a currency column. Service categories. A settings table. Users. And one table called `user_settings`, which is where the interesting part was.
+The file defined ten tables. Appointments. Migrations. Roles. Secretary-to-provider links. Service-to-provider links. Services, with a price and a currency column. Service categories. A settings table. Users. And one table called `user_settings`, which is where the interesting part was.
 
 ```
 CREATE TABLE IF NOT EXISTS `user_settings` (
