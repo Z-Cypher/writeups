@@ -65,7 +65,7 @@ The shape of that page: a form that posts to the survey endpoint as `multipart/f
 
 JavaScript running in the target's origin means:
 
-- Session and cookies can be stolen, which leads to account takeover.
+- Session hijack, but only when the session cookie is not `HttpOnly`: the injected script can read the cookie and send it to the attacker, and a stolen session is account takeover. With `HttpOnly` set the script cannot read it, and the impact stops at the lines below.
 - Actions can be performed as the victim.
 - The user can be sent to a site the attacker controls.
 - The feedback content itself can be controlled.
