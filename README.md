@@ -30,12 +30,12 @@ The images in `walkthroughs/` come from my own reports: the Repeater request tha
 
 ## On Medium
 
-- [Dead on Arrival: my first SQL injection was hiding in the subdomains everyone filters out](https://z-cypher1337.medium.com/dead-on-arrival-my-first-sql-injection-was-hiding-in-the-subdomains-everyone-filters-out-8a3f63c08580)
+- [My First SQL Injection Was Hiding in the Subdomains Everyone Filters Out](https://z-cypher1337.medium.com/dead-on-arrival-my-first-sql-injection-was-hiding-in-the-subdomains-everyone-filters-out-8a3f63c08580)
 - [How I Discovered 12 Reflected XSS Vulnerabilities Across Multiple Subdomains](https://z-cypher1337.medium.com/how-i-discovered-12-reflected-xss-vulnerabilities-across-12-subdomains-2e6b7bc51004)
 
 ## Method, not just findings
 
-The hunt these came out of is written down in [bug-bounty](https://github.com/Z-Cypher/bug-bounty): recon, 24 bug classes, proving impact, reporting. The client-side version is [pentest](https://github.com/Z-Cypher/pentest).
+The hunt these came out of is written down in [bug-bounty](https://github.com/Z-Cypher/bug-bounty): recon, 24 bug classes, proving impact, reporting. The client-engagement version is [pentest](https://github.com/Z-Cypher/pentest).
 
 ## Licence
 
