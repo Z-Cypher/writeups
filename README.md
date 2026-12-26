@@ -1,8 +1,8 @@
 # writeups
 
-Four HackerOne findings written up the way the report went: the request, the proof, the decision that came back.
+Four write-ups from my HackerOne reports, written the way the report went: the request, the proof, the decision that came back. Three are one report each. The fourth is 12 reports of one bug class on 12 subdomains, all closed as duplicates.
 
-These are not write-ups of what a bug class is. Each file is one finding of mine, start to finish, including the part where I was wrong and the part where the report was closed. Every target is unnamed and every payload is either defanged or shown as the shape that worked.
+These are not write-ups of what a bug class is. Each file follows one of my reports from start to finish - in 03, one bug class across 12 reports - including the part where I was wrong and the part where the report was closed. Every target is unnamed and every payload is either defanged or shown as the shape that worked.
 
 **Who it is for.** Someone learning to hunt who wants to see how a finding is actually proved and written, and anyone triaging reports who wants the hunter's side of the queue.
 
