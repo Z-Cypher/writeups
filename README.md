@@ -30,6 +30,7 @@ The images in `walkthroughs/` come from my own reports: the Repeater request tha
 
 ## On Medium
 
+- [The Database Dump That Wasn't a Dump](https://z-cypher1337.medium.com/the-database-dump-that-wasnt-a-dump-8be0502c39ea)
 - [My First SQL Injection Was Hiding in the Subdomains Everyone Filters Out](https://z-cypher1337.medium.com/dead-on-arrival-my-first-sql-injection-was-hiding-in-the-subdomains-everyone-filters-out-8a3f63c08580)
 - [How I Discovered 12 Reflected XSS Vulnerabilities Across 12 Subdomains](https://z-cypher1337.medium.com/how-i-discovered-12-reflected-xss-vulnerabilities-across-12-subdomains-2e6b7bc51004)
 
